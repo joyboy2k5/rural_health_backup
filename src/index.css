@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 30% 97%;
+    --foreground: 25 30% 12%;
+
+    --card: 30 25% 95%;
+    --card-foreground: 25 30% 12%;
+
+    --popover: 30 30% 97%;
+    --popover-foreground: 25 30% 12%;
+
+    --primary: 16 65% 48%;
+    --primary-foreground: 30 30% 97%;
+
+    --secondary: 145 25% 42%;
+    --secondary-foreground: 30 30% 97%;
+
+    --muted: 30 20% 90%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 38 70% 55%;
+    --accent-foreground: 25 30% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 30 30% 97%;
+
+    --border: 30 20% 85%;
+    --input: 30 20% 85%;
+    --ring: 16 65% 48%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 30 25% 95%;
+    --sidebar-foreground: 25 30% 12%;
+    --sidebar-primary: 16 65% 48%;
+    --sidebar-primary-foreground: 30 30% 97%;
+    --sidebar-accent: 30 20% 90%;
+    --sidebar-accent-foreground: 25 30% 12%;
+    --sidebar-border: 30 20% 85%;
+    --sidebar-ring: 16 65% 48%;
+
+    /* Custom tokens */
+    --terracotta: 16 65% 48%;
+    --sage: 145 25% 42%;
+    --warm-beige: 38 35% 85%;
+    --soft-gold: 38 70% 55%;
+    --earth-brown: 25 30% 25%;
+    --sky-blue: 200 60% 50%;
+    --healing-green: 145 40% 50%;
+
+    --severity-low: 145 50% 45%;
+    --severity-medium: 38 70% 55%;
+    --severity-high: 25 80% 50%;
+    --severity-critical: 0 72% 51%;
+
+    --glass-bg: 30 30% 97% / 0.7;
+    --glass-border: 30 20% 85% / 0.5;
+
+    --gradient-hero: linear-gradient(135deg, hsl(16 65% 48%), hsl(38 70% 55%), hsl(145 25% 42%));
+    --gradient-warm: linear-gradient(135deg, hsl(30 30% 97%), hsl(38 35% 85%));
+    --gradient-card: linear-gradient(145deg, hsl(30 25% 95%), hsl(30 30% 97%));
+  }
+
+  .dark {
+    --background: 25 20% 8%;
+    --foreground: 30 20% 92%;
+
+    --card: 25 18% 12%;
+    --card-foreground: 30 20% 92%;
+
+    --popover: 25 18% 12%;
+    --popover-foreground: 30 20% 92%;
+
+    --primary: 16 65% 55%;
+    --primary-foreground: 25 20% 8%;
+
+    --secondary: 145 25% 50%;
+    --secondary-foreground: 25 20% 8%;
+
+    --muted: 25 15% 18%;
+    --muted-foreground: 30 15% 60%;
+
+    --accent: 38 70% 60%;
+    --accent-foreground: 25 20% 8%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 30 20% 92%;
+
+    --border: 25 15% 20%;
+    --input: 25 15% 20%;
+    --ring: 16 65% 55%;
+
+    --sidebar-background: 25 18% 10%;
+    --sidebar-foreground: 30 20% 92%;
+    --sidebar-primary: 16 65% 55%;
+    --sidebar-primary-foreground: 25 20% 8%;
+    --sidebar-accent: 25 15% 18%;
+    --sidebar-accent-foreground: 30 20% 92%;
+    --sidebar-border: 25 15% 20%;
+    --sidebar-ring: 16 65% 55%;
+
+    --glass-bg: 25 20% 12% / 0.8;
+    --glass-border: 25 15% 25% / 0.5;
+
+    --gradient-hero: linear-gradient(135deg, hsl(25 20% 8%), hsl(16 40% 20%), hsl(25 15% 12%));
+    --gradient-warm: linear-gradient(135deg, hsl(25 20% 8%), hsl(25 18% 12%));
+    --gradient-card: linear-gradient(145deg, hsl(25 18% 12%), hsl(25 20% 14%));
+  }
+
+  .high-contrast {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 20%;
+
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 0%;
+
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+
+    --glass-bg: 0 0% 100% / 1;
+    --glass-border: 0 0% 0% / 1;
+  }
+}
+
+@layer base {
+  :root {
+    --animation-speed: 1;
+  }
+
+  .animate-float,
+  .animate-gradient-shift,
+  .shimmer,
+  .pulse-ring,
+  .typing-dot,
+  .voice-wave,
+  .hover-lift {
+    animation-duration: calc(var(--base-duration, 1s) / var(--animation-speed, 1));
+    transition-duration: calc(var(--base-transition, 150ms) / var(--animation-speed, 1));
+  }
+
+  [style*="transform"],
+  [style*="opacity"],
+  [style*="scale"] {
+    animation-duration: unset !important;
+    transition-duration: unset !important;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Noto Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .high-contrast * {
+    border-color: black !important;
+    box-shadow: none !important;
+  }
+
+  .animate-float {
+    --base-duration: 3s;
+  }
+
+  .animate-gradient-shift {
+    will-change: background-position;
+    backface-visibility: hidden;
+  }
+
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-card {
+    @apply glass rounded-xl shadow-lg;
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .hover-lift {
+    transition: box-shadow 300ms ease;
+    --base-transition: 300ms;
+  }
+
+  @media (hover: hover) {
+    .hover-lift:hover {
+      box-shadow: 0 12px 40px -8px hsl(var(--primary) / 0.2);
+    }
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: var(--gradient-hero);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .gradient-border:hover::before,
+  .gradient-border:focus-within::before {
+    opacity: 1;
+  }
+
+  .severity-low {
+    color: hsl(var(--severity-low));
+  }
+
+  .severity-medium {
+    color: hsl(var(--severity-medium));
+  }
+
+  .severity-high {
+    color: hsl(var(--severity-high));
+  }
+
+  .severity-critical {
+    color: hsl(var(--severity-critical));
+  }
+
+  .severity-bg-low {
+    background-color: hsl(var(--severity-low) / 0.15);
+  }
+
+  .severity-bg-medium {
+    background-color: hsl(var(--severity-medium) / 0.15);
+  }
+
+  .severity-bg-high {
+    background-color: hsl(var(--severity-high) / 0.15);
+  }
+
+  .severity-bg-critical {
+    background-color: hsl(var(--severity-critical) / 0.15);
+  }
+
+  .shimmer {
+    --base-duration: 1.5s;
+    background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--muted-foreground) / 0.1) 50%, hsl(var(--muted)) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .pulse-ring {
+    --base-duration: 2s;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-ring {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .typing-dot {
+    --base-duration: 1.4s;
+    animation: typing-bounce 1.4s infinite ease-in-out both;
+  }
+
+  .typing-dot:nth-child(1) {
+    animation-delay: -0.32s;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: -0.16s;
+  }
+
+  @keyframes typing-bounce {
+
+    0%,
+    80%,
+    100% {
+      transform: scale(0);
+    }
+
+    40% {
+      transform: scale(1);
+    }
+  }
+
+  .voice-wave {
+    --base-duration: 1s;
+    animation: voice-pulse 1s ease-in-out infinite;
+  }
+
+  @keyframes voice-pulse {
+
+    0%,
+    100% {
+      transform: scaleY(0.3);
+    }
+
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  .reduce-motion *,
+  .reduce-motion *::before,
+  .reduce-motion *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reduce-motion [style*="transform"] {
+    transform: none !important;
+    transition: none !important;
+  }
+}
